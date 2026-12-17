@@ -38,14 +38,13 @@ the fonts are included in the project.
 | Framework layout tool | Bootstrap grid: `container`, `row`, `col-lg-*`, and `col-12 col-md-4` for the three cards on `index.html` |
 | AI-generated responsive layout | `.notes-to-report` flexbox and the Bootstrap grid, see below |
 | AI-generated hero image and logo | `images/hero.png`, `images/logo.png` |
-| Public web address | <https://ed-palmer0418.github.io/Tutornote-landing/> ||
+| Public web address | <https://ed-palmer0418.github.io/Tutornote-landing/> |
 
 ## Use of generative AI
 
 | Item | Tool | Prompt |
 |---|---|---|
-| Page layouts, HTML, CSS, JavaScript and page text | Claude (Claude Opus 5.5) | "Build this as a new four-page Bootstrap site for TutorNote AI, with placeholders for your two images, and send it to you as a zip without publishing anything" (after sharing the assessment brief and the TutorNote AI repository) |
-| Three-column cards from tablet width, and sub headers that resize | Claude (Claude Opus 5.5) | "we want this to have 3 columns AND the text in the sub header to reduce when i expand and reduce the page", then "can we incorporate all this with our project files" |
+| Page layouts, code and page text, including the responsive Bootstrap grid and flexbox | Claude (Claude Opus 5.5) | Asked for a four-page responsive Bootstrap site based on the assessment brief, then for three-column cards and sub headers that resize with the page |
 | Sample report text | Claude, through the TutorNote AI prototype | Notes shown on the home page |
 | Hero image | OpenAI image generation (`image_gen.text2im`) | See "Hero image prompt" below |
 | Logo | OpenAI image generation (`image_gen.text2im`) | See "Logo prompt" below |
