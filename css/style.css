@@ -1,0 +1,269 @@
+/* TutorNote AI - custom styles, loaded AFTER Bootstrap so these rules win.
+   Contents
+   1. Fonts and colours
+   2. Base elements
+   3. Navbar and footer
+   4. Home page
+   5. How it works page
+   6. Sample report page
+   7. FAQ and contact page
+   8. Media queries
+*/
+
+/* ---------- 1. Fonts and colours ---------- */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kalam";
+  src: url("../fonts/kalam-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --ink: #1b2350;      /* exercise-book cover blue */
+  --red: #c42b3c;      /* marking pen */
+  --red-dark: #9f1f2e;
+  --wash: #eaf0fb;     /* pale blue section background */
+  --rule: #b9cbea;     /* ruled lines */
+  --text: #2b3152;
+}
+
+/* ---------- 2. Base elements ---------- */
+body {
+  font-family: "Atkinson Hyperlegible", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h1 { font-size: 3.25rem; line-height: 1.08; letter-spacing: -0.02em; }
+/* Sub headers resize with the page: clamp(smallest, scales with width, largest) */
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.25vw, 2.125rem); line-height: 1.15; margin-bottom: 1rem; }
+h3 { font-size: 1.3rem; line-height: 1.3; }
+
+a { color: var(--red-dark); }
+
+/* Keyboard focus. "body" in front makes these more specific than Bootstrap's
+   own focus styles. Navy shows up on light backgrounds. */
+body a:focus-visible,
+body .nav-link:focus-visible,
+body .btn:focus-visible,
+body .navbar-toggler:focus-visible,
+body .accordion-button:focus-visible,
+body .form-control:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+body .accordion-button:focus-visible { outline-offset: -4px; }
+
+/* Yellow shows up on the navy hero and footer */
+#hero .btn:focus-visible,
+.site-footer a:focus-visible { outline-color: #ffd43b; }
+
+.skip-link:focus {
+  display: block;
+  padding: 0.75rem 1rem;
+  background-color: #fff;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+body .skip-link:focus-visible { outline-offset: -4px; }
+
+#main-content:focus { outline: none; }
+
+.section { padding: 5rem 0; }
+.section-wash { background-color: var(--wash); }
+.lead-text { max-width: 62ch; font-size: 1.2rem; }
+
+/* Bootstrap buttons read their colours from these variables */
+.btn-primary {
+  --bs-btn-bg: var(--red);
+  --bs-btn-border-color: var(--red);
+  --bs-btn-hover-bg: var(--red-dark);
+  --bs-btn-hover-border-color: var(--red-dark);
+  --bs-btn-active-bg: var(--red-dark);
+  --bs-btn-active-border-color: var(--red-dark);
+}
+
+.btn { padding: 0.7rem 1.4rem; font-weight: 700; }
+
+/* ---------- 3. Navbar and footer ---------- */
+.site-nav { background-color: #fff; border-bottom: 1px solid var(--rule); }
+
+.navbar-brand {
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.navbar-brand img { width: 40px; height: 40px; margin-right: 0.5rem; }
+.site-nav .nav-link { color: var(--text); padding: 0.6rem 1rem; }
+
+.site-nav .nav-link.active {
+  color: var(--red-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
+}
+
+.site-footer { background-color: var(--ink); color: #dfe6f7; padding: 2.5rem 0; }
+.site-footer a { color: #fff; }
+
+/* Flexbox: links sit in a row and wrap when there is no room */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 4. Home page ---------- */
+/* ID selector: there is only one hero on the site */
+#hero { background-color: var(--ink); color: #dfe6f7; padding: 5rem 0; }
+#hero h1 { color: #fff; }
+#hero .hero-image { width: 100%; height: auto; border-radius: 0.5rem; }
+
+/* Flexbox example: the two panels share one row.
+   flex: grow shrink basis
+   The notes start at 320px and the report at 420px. The report grows
+   faster (2 against 1), so it takes more of any spare width. */
+.notes-to-report {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;  /* main axis (left to right) */
+  align-items: stretch;     /* cross axis (top to bottom) */
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.notebook { flex: 1 1 320px; }
+.report-preview { flex: 2 1 420px; }
+
+/* Ruled exercise-book page. Line height matches the 2.25rem rule spacing. */
+.notebook {
+  background-color: #fff;
+  background-image:
+    linear-gradient(to right, transparent 2.9rem, var(--red) 2.9rem, var(--red) 3.02rem, transparent 3.02rem),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 2.17rem, var(--rule) 2.17rem, var(--rule) 2.25rem);
+  border: 1px solid var(--rule);
+  padding: 2.25rem 1.25rem 2.25rem 3.75rem;
+}
+
+.notebook p {
+  font-family: "Kalam", "Comic Sans MS", cursive;
+  font-size: 1.25rem;
+  line-height: 2.25rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.report-preview {
+  background-color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  padding: 2rem;
+}
+
+.audience-card { border: 0; border-top: 5px solid var(--ink); border-radius: 0; height: 100%; }
+.audience-card.main-user { border-top-color: var(--red); }
+.audience-card .card-body { padding: 1.75rem; }
+
+/* ---------- 5. How it works page ---------- */
+.page-intro { background-color: var(--wash); padding: 4rem 0 3.5rem; }
+
+.step { padding: 3.5rem 0; border-bottom: 1px solid var(--rule); }
+.step:last-child { border-bottom: 0; }
+
+.step-number {
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--red);
+  margin-bottom: 0.5rem;
+}
+
+.screenshot {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  background-color: #fff;
+}
+
+/* ---------- 6. Sample report page ---------- */
+.report { border: 2px solid var(--ink); }
+.report .card-header { background-color: var(--ink); color: #fff; padding: 1.5rem 2rem; }
+.report .card-header h2 { color: #fff; margin-bottom: 0.25rem; }
+.report .card-body { padding: 2rem; }
+.report li { margin-bottom: 0.5rem; }
+
+/* ---------- 7. FAQ and contact page ---------- */
+.accordion {
+  --bs-accordion-active-bg: var(--wash);
+  --bs-accordion-active-color: var(--ink);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem #8ea6d8;
+}
+
+.accordion-button { font-weight: 700; }
+#contact-form { background-color: #fff; border: 1px solid var(--rule); border-radius: 0.5rem; padding: 2rem; }
+.form-control { border-color: #66718f; } /* 4.86:1 contrast on white */
+#message-preview { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* ---------- 8. Media queries ---------- */
+/* Tablets and phones: below Bootstrap's "lg" breakpoint */
+@media (max-width: 991.98px) {
+  h1 { font-size: 2.6rem; }
+  .section { padding: 3.5rem 0; }
+  .audience-card .card-body { padding: 1.25rem; }
+  #hero { padding: 3rem 0; }
+
+  /* Turn the main axis so the report sits under the notes */
+  .notes-to-report { flex-direction: column; }
+  .notebook,
+  .report-preview { flex-basis: auto; }
+}
+
+/* Phones */
+@media (max-width: 575.98px) {
+  h1 { font-size: 2.1rem; }
+  .hero-buttons .btn { width: 100%; }
+  .report-preview,
+  .report .card-header,
+  .report .card-body,
+  #contact-form { padding: 1.25rem; }
+}
