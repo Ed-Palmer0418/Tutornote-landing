@@ -38,7 +38,7 @@ the fonts are included in the project.
 | Framework layout tool | Bootstrap grid: `container`, `row`, `col-lg-*`, and `col-12 col-md-4` for the three cards on `index.html` |
 | AI-generated responsive layout | `.notes-to-report` flexbox and the Bootstrap grid, see below |
 | AI-generated hero image and logo | `images/hero.png`, `images/logo.png` |
-| Public web address | **To be added after deployment** |
+| Public web address | <https://ed-palmer0418.github.io/Tutornote-landing/> ||
 
 ## Use of generative AI
 
